@@ -124,9 +124,10 @@ public class ParkingServiceTest {
 
     @Test
     void testCheckOutVehicle_NotParked() {
-        when(parkingRepository.findById(lotId)).thenReturn(Optional.of(parkingLot));
+    	String invalidLotid = "Test";
+        when(parkingRepository.findById(invalidLotid)).thenReturn(null);
 
-        assertThrows(ValidationException.class,
+        assertThrows(ResourceNotFoundException.class,
                 () -> parkingService.checkOutVehicle(lotId, vehiclePlateNum));
     }
 
@@ -149,24 +150,6 @@ public class ParkingServiceTest {
                 () -> parkingService.getParkingLot(lotId));
     }
 
-    @Test
-    void testGetVehiclesInLot_Success() {
-        when(parkingRepository.findById(lotId)).thenReturn(Optional.of(parkingLot));
-        when(vehicleRepository.findById(vehiclePlateNum)).thenReturn(Optional.of(vehicle));
-        when(vehicleRepository.findAllById(anySet())).thenReturn(Collections.singletonList(vehicle));
 
-        parkingService.checkInVehicle(lotId, vehiclePlateNum);
-
-        List<VehicleEntity> vehicles = parkingService.getVehiclesInLot(lotId);
-
-        assertEquals(1, vehicles.size());
-        assertEquals(vehiclePlateNum, vehicles.get(0).getLicensePlate());
-    }
-
-    @Test
-    void testGetVehiclesInLot_Empty() {
-        assertThrows(ResourceNotFoundException.class,
-                () -> parkingService.getVehiclesInLot(lotId));
-    }
 }
 

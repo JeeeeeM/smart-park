@@ -19,6 +19,10 @@ public interface ParkingServcice {
 
 	String getParkingLot(String lotId);
 
-	List<VehicleEntity> getVehiclesInLot(String lotId);
+	List<ParkingDto> findAllParking();
+
+	
+
+
 
 }

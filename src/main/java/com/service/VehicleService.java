@@ -13,5 +13,7 @@ public interface VehicleService {
 	VehicleEntity registerVehicle(VehicleEntity entity);
 
 	List<VehicleDto> retrieveAllVehicle();
+	
+	List<VehicleEntity> getVehiclesInLot(String lotId);
 
 }

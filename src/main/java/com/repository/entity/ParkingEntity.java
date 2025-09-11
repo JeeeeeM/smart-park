@@ -1,7 +1,12 @@
 package com.repository.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.Id;
+import javax.persistence.OneToMany;
 import javax.validation.constraints.Min;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Size;
@@ -22,6 +27,9 @@ public class ParkingEntity {
 
     @Min(0)
     private int occupiedSpaces;
+    
+    @OneToMany(mappedBy = "parkingLot", cascade = CascadeType.ALL)
+    private List<VehicleEntity> vehicles = new ArrayList<>();
 	
 	public String getId() {
 		return id;
@@ -46,6 +54,12 @@ public class ParkingEntity {
 	}
 	public void setOccupiedSpaces(int occupiedSpaces) {
 		this.occupiedSpaces = occupiedSpaces;
+	}
+	public List<VehicleEntity> getVehicles() {
+		return vehicles;
+	}
+	public void setVehicles(List<VehicleEntity> vehicles) {
+		this.vehicles = vehicles;
 	} 
 	
 	

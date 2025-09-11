@@ -24,10 +24,6 @@ public class ParkingController implements ParkingApi{
 	@Autowired
 	private ParkingServcice parkingService;
 	
-	@Autowired
-	private VehicleService vehicleService;
-	
-	private VehicleMapper mapper = new VehicleMapper();
 	
 	@Override
 	public String registerParkingLot(ParkingDto dto) {
@@ -36,14 +32,6 @@ public class ParkingController implements ParkingApi{
 		return "Parking is successfuly registered";
 	}
 
-	@Override
-	public VehicleDto registerVehicle(@Valid VehicleDto dto) {
-
-		  VehicleEntity saved = vehicleService.registerVehicle(mapper.toEntity(dto));
-		  
-	      return mapper.toDTO(saved);
-		
-	}
 
 	@Override
 	public String checkIn(String lotId, String licensePlate) {
@@ -65,13 +53,13 @@ public class ParkingController implements ParkingApi{
 	        return response;
 	}
 
+
 	@Override
-	public List<VehicleDto> getVehicles(String lotId) {
-	
-        List<VehicleEntity> vehicles = parkingService.getVehiclesInLot(lotId);
-        return vehicles.stream()
-                .map(mapper::toDTO)
-                .collect(Collectors.toList());
-    }
+	public List<ParkingDto> retrieveAll() {
+	List<ParkingDto> dto = parkingService.findAllParking();
+		return dto;
+	}
+
+
 
 }

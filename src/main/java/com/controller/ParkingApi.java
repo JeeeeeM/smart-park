@@ -19,9 +19,6 @@ public interface ParkingApi {
 
 	    @PostMapping
 	    public String registerParkingLot(@RequestBody ParkingDto dto);
-	    
-	    @PostMapping("/vehicles")
-	    VehicleDto registerVehicle(@Valid @RequestBody VehicleDto dto);
 
 	    @PostMapping("/check-in/{lotId}/{licensePlate}")
 	    String checkIn(@PathVariable String lotId, @PathVariable String licensePlate);
@@ -31,8 +28,8 @@ public interface ParkingApi {
 
 	    @GetMapping("/occupancy/{lotId}")
 	    String getOccupancy(@PathVariable String lotId);
-
-	    @GetMapping("/vehicles/{lotId}")
-	    List<VehicleDto> getVehicles(@PathVariable String lotId);
+	    
+	    @GetMapping()
+	    List<ParkingDto> retrieveAll();
 	    
 }
