@@ -2,10 +2,13 @@ package com.repository;
 
 import java.util.Optional;
 
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import com.repository.entity.VehicleEntity;
 
-public interface VehicleRepository {
+@Repository
+public interface VehicleRepository extends JpaRepository<VehicleEntity, String> {
 
 	Optional<VehicleEntity> findById(String licensePlate);
 

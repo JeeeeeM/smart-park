@@ -2,10 +2,13 @@ package com.exception;
 
 
 import java.time.LocalDateTime;
+
+import org.springframework.boot.context.properties.bind.validation.ValidationErrors;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.client.HttpServerErrorException.InternalServerError;
 import org.springframework.web.context.request.WebRequest;
 
 import com.response.ErrorVo;
@@ -39,7 +42,7 @@ public ResponseEntity<ErrorVo> handleResourceNotFound(ResourceNotFoundException 
 		
 		return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
 	}
-
+	@ExceptionHandler(InternalServerError.class)
 	public ResponseEntity<ErrorVo> handleGlobalException(IllegalArgumentException ex, WebRequest request){
 		ErrorVo error = new ErrorVo(
 				LocalDateTime.now(),
@@ -50,4 +53,16 @@ public ResponseEntity<ErrorVo> handleResourceNotFound(ResourceNotFoundException 
 		
 		return new ResponseEntity<>(error,HttpStatus.INTERNAL_SERVER_ERROR);
 	}
+
+	public ResponseEntity<ErrorVo> handleValidationException(IllegalArgumentException ex, WebRequest request){
+		ErrorVo error = new ErrorVo(
+				LocalDateTime.now(),
+				"Validation Error",
+				HttpStatus.INTERNAL_SERVER_ERROR.value(),
+				ex.getMessage()
+				);
+		
+		return new ResponseEntity<>(error,HttpStatus.INTERNAL_SERVER_ERROR);
+	}
+	
 }

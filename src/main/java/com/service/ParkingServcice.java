@@ -17,7 +17,7 @@ public interface ParkingServcice {
 
 	void checkOutVehicle(String lotId, String licensePlate);
 
-	ParkingEntity getParkingLot(String lotId);
+	String getParkingLot(String lotId);
 
 	List<VehicleEntity> getVehiclesInLot(String lotId);
 

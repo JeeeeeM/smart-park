@@ -1,10 +1,13 @@
 package com.mapper;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.dto.VehicleDto;
 import com.repository.entity.VehicleEntity;
 
 public class VehicleMapper {
-	   public static VehicleDto toDTO(VehicleEntity entity) {
+	   public VehicleDto toDTO(VehicleEntity entity) {
 
 	        VehicleDto dto = new VehicleDto();
 	        dto.setLicensePlate(entity.getLicensePlate());
@@ -13,7 +16,7 @@ public class VehicleMapper {
 	        return dto;
 	    }
 
-	    public static VehicleEntity toEntity(VehicleDto dto) {
+	    public VehicleEntity toEntity(VehicleDto dto) {
 	   
 	        VehicleEntity entity = new VehicleEntity();
 	        entity.setLicensePlate(dto.getLicensePlate());
@@ -21,4 +24,16 @@ public class VehicleMapper {
 	        entity.setOwnerName(dto.getOwnerName());
 	        return entity;
 	    }
+	    
+	    public List<VehicleDto> toDtoList(List<VehicleEntity> entity) {
+	    	List<VehicleDto> dtoList = new ArrayList<>();
+	    	for(VehicleEntity rd: entity ) {
+	    		VehicleDto dto = new VehicleDto();
+	    		dto.setLicensePlate(rd.getLicensePlate());
+	    		dto.setOwnerName(rd.getOwnerName());
+	    		dto.setType(rd.getType());
+	    		dtoList.add(dto);
+	    	}
+			return dtoList;
+		}
 }

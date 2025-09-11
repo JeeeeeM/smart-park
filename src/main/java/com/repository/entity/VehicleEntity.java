@@ -1,10 +1,14 @@
 package com.repository.entity;
 
+import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Pattern;
 
+
+@Entity
 public class VehicleEntity {
+	
 	@Id
 	@NotBlank
 	@Pattern(regexp = "^[A-Za-z0-9-]+$")
