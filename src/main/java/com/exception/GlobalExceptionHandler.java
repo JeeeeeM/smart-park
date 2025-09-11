@@ -53,8 +53,9 @@ public ResponseEntity<ErrorVo> handleResourceNotFound(ResourceNotFoundException 
 		
 		return new ResponseEntity<>(error,HttpStatus.INTERNAL_SERVER_ERROR);
 	}
-
-	public ResponseEntity<ErrorVo> handleValidationException(IllegalArgumentException ex, WebRequest request){
+	
+	@ExceptionHandler(ValidationException.class)
+	public ResponseEntity<ErrorVo> handleValidationException(ValidationException ex, WebRequest request){
 		ErrorVo error = new ErrorVo(
 				LocalDateTime.now(),
 				"Validation Error",

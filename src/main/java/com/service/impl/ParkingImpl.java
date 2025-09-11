@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import com.dto.ParkingDto;
 import com.exception.ResourceNotFoundException;
+import com.exception.ValidationException;
 import com.mapper.ParkingMapper;
 import com.repository.ParkingRepository;
 import com.repository.VehicleRepository;
@@ -52,20 +53,30 @@ public class ParkingImpl implements ParkingServcice {
 		logger.info("Entering check in vehicle {}");
 		
 		ParkingEntity lot = parkingRepository.findById(lotId)
-				.orElseThrow(() -> new ResourceNotFoundException("Parking lot not found"));
+				.orElseThrow(() -> {
+					logger.error("\"Parking Lot is not registered\"");	
+				return new ResourceNotFoundException("Parking Lot is not registered");
+			
+				});
 
 		if (lot.getOccupiedSpaces() >= lot.getCapacity()) {
-			throw new IllegalStateException("Parking lot is full");
+			logger.error("Parking "+lotId+"is full");
+			throw new ValidationException("Parking "+lotId+"is full");
 		}
 
 		VehicleEntity vehicle = vehicleRepository.findById(licensePlate)
-				.orElseThrow(() -> new ResourceNotFoundException("Vehicle not registered"));
+				.orElseThrow(() -> { 
+					logger.error("Vehicle not registered");
+					return new ResourceNotFoundException("Vehicle not registered");
+						
+				});
 
 		boolean isVehicleAlreadyParked = lotVehicles.values().stream()
 				.anyMatch(vehicles -> vehicles.contains(licensePlate));
 
 		if (isVehicleAlreadyParked) {
-			throw new IllegalStateException("Vehicle already parked in another lot");
+			logger.error("Vehicle is already parked ");
+			throw new ValidationException("Vehicle is already parked ") ;
 		}
 
 		lot.setOccupiedSpaces(lot.getOccupiedSpaces() + 1);
@@ -79,11 +90,16 @@ public class ParkingImpl implements ParkingServcice {
 	public void checkOutVehicle(String lotId, String licensePlate) {
 		logger.info("Entering check-out of vehicles on lot");
 		ParkingEntity lot = parkingRepository.findById(lotId)
-				.orElseThrow(() -> new ResourceNotFoundException("Parking lot not found"));
+				.orElseThrow(() ->{ 
+					logger.error("Parking lot not found");
+					return new ResourceNotFoundException("Parking lot not found");
+					
+				});
 
 		Set<String> vehicles = lotVehicles.getOrDefault(lotId, Collections.emptySet());
 		if (!vehicles.contains(licensePlate)) {
-			throw new IllegalStateException("Vehicle is not parked in this lot");
+			logger .error("Vehicle is not parked in this lot");
+			throw new ValidationException("Vehicle is not parked in this lot");
 		}
 
 		vehicles.remove(licensePlate);
@@ -98,7 +114,11 @@ public class ParkingImpl implements ParkingServcice {
 		String response ; 
 		logger.info("Entering retrieval of parking lot occupancies ");
 		ParkingEntity occupancy = parkingRepository.findById(lotId)
-				.orElseThrow(() -> new ResourceNotFoundException("Parking lot not found"));
+				.orElseThrow(() ->  {
+					logger.error("Parking lot not found");
+					return new ResourceNotFoundException("Parking lot not found");
+					
+				});
 		
 		logger.info("Parking Lot [{}] occupancies is successfully retrieved.", lotId);
         int available = occupancy.getCapacity() - occupancy.getOccupiedSpaces();
@@ -113,7 +133,8 @@ public class ParkingImpl implements ParkingServcice {
 		logger.info("Entering retrieval of vehicles on lot");
 		Set<String> licensePlates = lotVehicles.getOrDefault(lotId, Collections.emptySet());
 		if (licensePlates.isEmpty()) {
-			return Collections.emptyList();
+			logger.error("No Vehicle Parked on this Lot "+lotId);
+			throw new ResourceNotFoundException("No Vehicle Parked on this Lot "+lotId);
 		}
 		logger.info("Parking Lot [{}] vehicles successfully retrieved.", lotId);
 		return vehicleRepository.findAllById(licensePlates);

@@ -40,6 +40,7 @@ public class VehicleImpl implements VehicleService{
 	public List<VehicleDto> retrieveAllVehicle() {
 		List<VehicleEntity> entity = vehicleRepository.findAll(); 
 		if (entity == null || entity.isEmpty()) {
+			logger.error("No Registered vehicle");
 			throw new ResourceNotFoundException("No Registered vehicle");
 		}
 		return mapper.toDtoList(entity);
